@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\definecolor{replyblue}{RGB}{11, 83, 148}
+% Write your reply inside each response environment, replacing the blank line.
+% Adjust this length to change the minimum blank space below each comment.
+\newlength{\replyspace}
+\setlength{\replyspace}{5mm}
+\newenvironment{response}{\par\addvspace{\replyspace}\nopagebreak\textbf{\textcolor{replyblue}{Response:}}\par\begingroup\color{replyblue}}{\par\endgroup\vspace{\replyspace}}
+\newcommand{\refcomment}[2]{\par\Needspace{5\baselineskip}\subsection*{#1}#2\par}
+
+\title{Response to Referees\\[0.5em]\large Bayesian Estimation and Forecasting of Internal Migration Rates: An Application to the UK}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+We thank the referees for their careful reports. Below we provide a point-by-point response to the referees' comments, which are reproduced.
+
+\section*{Referee 1}
+\refcomment{Comment 1}{
+Please use \(P_{iast}\) (as in Eq (1)) consistently for population exposure in and around Eqs. (3)–(4).
+}
+\begin{response}
+Thanks for the comment. We now use $P_{iast}$ consistently throughout the manuscript.
+\end{response}
+
+\refcomment{Comment 2}{
+In Section 4.3, please change ``90\%'' to ``95\%'' to match Figure 5.
+}
+\begin{response}
+Thanks for the comment. We have made the change.
+\end{response}
+
+\refcomment{Comment 3}{
+Please verify the number of posterior draws. Section 3.5 reports 1,000, while the response letter reports 2,000.}
+\begin{response}
+Thanks for the comment. The number of posterior draws is 1,000, as in Section 3.5.
+\end{response}
+
+\section*{Referee 2}
+\refcomment{Comment}{The authors have already shared the link to the GitHub repository in the main text of the manuscript. My suggestion is to add a short section after the Conclusion section, where the authors state where the code and the data can be found. Specifically, they could add not only the link to the GitHub repository, but also the link to website where the internal migration data can be downloaded. If they cannot be downloaded directly, maybe mention how other researchers can access these data.}
+\begin{response}
+Thanks for the comment. We have added a short section titled  ``Availability of code and data after the conclusion section.'' We have also removed the link to the GitHub repository in the introduction section.
+\end{response}
+\end{document}
