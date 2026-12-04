@@ -10,8 +10,13 @@
 \usepackage{graphicx}
 \usepackage{natbib}
 \usepackage{subcaption}
-\usepackage{url}
 \usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+]{hyperref}
 
 
 
@@ -33,7 +38,7 @@
 \maketitle
   
 \begin{abstract}
-Internal migration is a key driver of subnational population trends. Modeling and forecasting internal migration rates is, however, technically challenging, due to the heterogeneity of regional age-sex patterns and the {\color{magenta}issue of low migration counts} {\color{yellow}sparsity of} {\color{magenta}in} the data. In this paper, we show how Bayesian hierarchical models can accommodate {\color{yellow}this heterogeneity and sparsity}{\color{magenta}these features of the data}. We apply three increasingly complex models to {\color{magenta}disaggregated} data on internal migration in the United Kingdom during the period 2012--2024. We use Bayesian model selection and model checking techniques to choose between the three models. We then use the selected model to forecast {\color{yellow}detailed}{\color{magenta}disaggregated} internal migration rates over the period 2025--2030.
+Internal migration is a key driver of subnational population trends. Modeling and forecasting internal migration rates is, however, technically challenging, due to the heterogeneity of regional age-sex patterns and the issue of low migration counts in the data. In this paper, we show how Bayesian hierarchical models can accommodate these features of the data. We apply three increasingly complex models to disaggregated data on internal migration in the United Kingdom during the period 2012--2024. We use Bayesian model selection and model checking techniques to choose between the three models. We then use the selected model to forecast disaggregated internal migration rates over the period 2025--2030.
 
 \end{abstract}
 
@@ -56,23 +61,22 @@ Internal migration rates measure migration intensities, that is, how frequently 
 
 It is not easy to identify which features of historical trends in internal migration rates can safely be extrapolated into the future, since the heterogeneity across sub-national areas can be substantial. For instance, the age profiles of migrants coming to university towns are drastically different from those of migrants coming to rural areas \citep{wilson2010model}. When internal migration is finely disaggregated, e.g., by age, sex, region of origin and region of destination, heterogeneity is even more prominent. Furthermore, in some cases the numbers of observations for some combinations of the classifying variables can be small, and individual-level randomness starts to obscure underlying patterns. Traditional `direct' estimates of rates, obtained by dividing observed migration counts by populations at risk, are no longer reliable \citep{zhang2020bayesian}.
 
-One way to extract complex signals from {\color{yellow}sparse,} {\color{magenta}heterogeneous and} noisy datasets is to use Bayesian hierarchical models \citep{Gelman2014bayesian}. These models allow analysts to encode expectations about the qualitative behaviour of model components, through the use of prior distributions, and also to borrow strength across subgroups within the population{\color{yellow}, to cope with sparsity}. Bayesian hierarchical models have been increasingly popular among researchers carrying out sub-national demographic estimation and forecasting \citep{lynch2010obtaining,schmertmann2013bayes,bijak2016bayesian,alexander2017flexible,bryant2018bayesian,wang2022spatiotemporal,alexander2022bayesian,dharamshi2025jointly,omenti2026bayesian}. 
+One way to extract complex signals from heterogeneous and noisy datasets is to use Bayesian hierarchical models \citep{Gelman2014bayesian}. These models allow analysts to encode expectations about the qualitative behaviour of model components, through the use of prior distributions, and also to borrow strength across subgroups within the population. Bayesian hierarchical models have been increasingly popular among researchers carrying out sub-national demographic estimation and forecasting \citep{lynch2010obtaining,schmertmann2013bayes,bijak2016bayesian,alexander2017flexible,bryant2018bayesian,wang2022spatiotemporal,alexander2022bayesian,dharamshi2025jointly,omenti2026bayesian}. 
 
-{\color{yellow}There is a limited literature on Bayesian methods for modelling and forecasting internal migration \citep{wisniowski2014baysian,zhang2020bayesian,furfaro2021bayesian,goes2026probabilistic}.} {\color{magenta} \citet{wisniowski2014baysian} develop a time series model for the logarithm of the total count of out-migration from Scotland to the rest of the UK, international immigration to Scotland, and international emigration from Scotland. \citet{furfaro2021bayesian} develop a hierarchical regression model for migration counts from province 
-$i$ to province $j$ at time $t$ in Italy. The migration counts in these two studies are not disaggregated by age or sex. For each region in Bavaria, Germany, and for each sex separately, \citet{goes2026probabilistic} develop a time series model for total net migration counts, use a mixed-effects model to decompose total net migration counts into in-migration and out-migration counts, and use a Dirichlet regression to model the age patterns of in- and out-migration.}
+\citet{siriban2026review} review internal migration forecasting models and note that Bayesian applications to internal migration forecasting remain limited, citing only two such applications \citep{wisniowski2014baysian,zhang2020bayesian}. We identify two further applications \citep{furfaro2021bayesian,goes2026probabilistic}. \citet{wisniowski2014baysian} develop a time series model for the logarithm of the total count of out-migration from Scotland to the rest of the UK, international immigration to Scotland, and international emigration from Scotland. \citet{furfaro2021bayesian} develop a hierarchical regression model for migration counts from province 
+$i$ to province $j$ at time $t$ in Italy. The migration counts in these two studies are not disaggregated by age or sex. For each region in Bavaria, Germany, and for each sex separately, \citet{goes2026probabilistic} develop a time series model for total net migration counts, use a mixed-effects model to decompose total net migration counts into in-migration and out-migration counts, and use a Dirichlet regression to model the age patterns of in- and out-migration.
 
-{\color{magenta}After more than a decade of effort, we have developed a flexible Bayesian hierarchical modeling framework for estimating and forecasting disaggregated demographic rates. We have also developed flexible and computationally efficient software for fitting, checking, and using these models. In this paper, we apply the framework to jointly model internal migration rates in England, disaggregated by region of origin, region of destination, single year of age, sex, and calendar year for the period 2012-2024. Within this framework, we specify several models of increasing complexity. }
-{\color{yellow}In this paper, we develop several Bayesian models that can capture complex patterns in internal migration, and apply them to estimate internal migration rates for the period 2012–2024 for the UK, disaggregated by single year of age, sex, region of origin and region of destination.} We perform model selection and model checking, and then use the selected model to forecast internal migration rates over the period 2025–2030. {\color{magenta}Almost all computations are carried out using our software.}{\color{yellow}An important part of our efficient computation builds on the ideas in \cite{liu2001monte}, and in particular on the collapsed Gibbs sampling in \cite{liu1994collapsed}.}
+After more than a decade of effort, we have developed a flexible Bayesian hierarchical modeling framework for estimating and forecasting disaggregated demographic rates. We have also developed flexible and computationally efficient software for fitting, checking, and using these models. In this paper, we apply the framework to jointly model internal migration rates in England, disaggregated by region of origin, region of destination, single year of age, sex, and calendar year for the period 2012-2024. Within this framework, we specify several models of increasing complexity.  We perform model selection and model checking, and then use the selected model to forecast internal migration rates over the period 2025–2030. Almost all computations are carried out using our software.
 
-{\color{magenta}By modeling migration rates rather than migration counts, we separate changes in the underlying propensity to migrate from changes in the size and age–sex composition of the population at risk. Furthermore, compared with the separate modeling approach of \citet{goes2026probabilistic}, our joint model allows age profiles of migration to evolve differently over time across regions and sexes while still permitting shared trends across regions or sexes.} 
+By modeling migration rates rather than migration counts, we separate changes in the underlying propensity to migrate from changes in the size and age–sex composition of the population at risk. Furthermore, compared with the separate modeling approach of \citet{goes2026probabilistic}, our joint model allows age profiles of migration to evolve differently over time across regions and sexes while still permitting shared trends across regions or sexes. 
 
-{\color{magenta}\citet{zhang2020bayesian} develop Bayesian hierarchical models within our modeling framework to model internal migration rates in Iceland, also disaggregated by region of origin, region of destination, single year of age, sex, and calendar year. The migration patterns in that setting are less heterogeneous than those considered here, partly because the data period precedes the COVID-19 pandemic. Consequently, the models in \citet{zhang2020bayesian} are less complex than those used here.}
+\citet{zhang2020bayesian} develop Bayesian hierarchical models within our modeling framework to model internal migration rates in Iceland, also disaggregated by region of origin, region of destination, single year of age, sex, and calendar year. The migration patterns in that setting are less heterogeneous than those considered here, partly because the data period precedes the COVID-19 pandemic. Consequently, the models in \citet{zhang2020bayesian} are less complex than those used here.
 
-The remaining parts of the paper are organized as follows. Section 2 presents the UK internal migration data and patterns in the data. Section 3 discusses several Bayesian models and covers the computation. Section 4 then turns to model selection and model checking. Section 5 presents results on estimation and forecasting. Section 6 then concludes. All data and computer code for the analysis are available at {\color{yellow}[url for GitHub repository]}{\color{magenta}https://github.com/junnizhang/british\_migration}.
+The remaining parts of the paper are organized as follows. Section 2 presents the UK internal migration data and patterns in the data. Section 3 discusses several Bayesian models and covers the computation. Section 4 then turns to model selection and model checking. Section 5 presents results on estimation and forecasting. Section 6 then concludes. All data and computer code for the analysis are available at the GitHub repository \href{https://github.com/bayesiandemography/england-migration}{england-migration}.
 
 \section{Data}\label{sec:data}
-Our data consist of counts of internal migration and population size by {\color{magenta}region of origin, region of destination,} single year of age (up to age 90+), sex, {\color{yellow}region of origin, region of destination,} and calendar year for the period 2012–2024. The data were obtained from the Office for National Statistics website \citep{ons2025internalmigration,ons2025population}{\color{magenta}; detailed internal migration data are available only for 2012–2024}. There are 9 regions {\color{magenta} in England}: London, East of England (shortened to ``E"), North East (``NE"), North West (``NW"), South East (``SE"), South West (``SW"), East Midlands (``EM"), West Midlands (``WM"), and Yorkshire and The Humber (``YH"). 
-{\color{magenta}Figure~\ref{fig:map_england} shows a map of these regions.}
+Our data consist of counts of internal migration and population size by region of origin, region of destination, single year of age (up to age 90+), sex, and calendar year for the period 2012–2024. The data were obtained from the Office for National Statistics website \citep{ons2025internalmigration,ons2025population}; detailed internal migration data are available only for 2012–2024. There are 9 regions in England: London, East of England (shortened to ``E"), North East (``NE"), North West (``NW"), South East (``SE"), South West (``SW"), East Midlands (``EM"), West Midlands (``WM"), and Yorkshire and The Humber (``YH"). 
+Figure~\ref{fig:map_england} shows a map of these regions.
  \begin{figure}[htp]
 \includegraphics[width = 0.5\textwidth]{figures/fig_map_england}
   \centering
@@ -81,7 +85,7 @@ Our data consist of counts of internal migration and population size by {\color{
 \end{figure}
 
 Since internal migration requires a change of region, region of destination cannot equal region of origin. Altogether, there are 170,352 (91$\times$2$\times$9$\times$8$\times$13) cells. Population at risk is generally large, with a minimum value of 1,749 and a maximum value of 91,340.
-{\color{yellow}The data on internal migration counts show some sparsity.}{\color{magenta}The internal migration count data contain many low counts.} There are 1,562 cells (0.9\%) with internal migration counts equal to zero, and 25,350 cells (14.9\%) with internal migration counts below 10.
+The internal migration count data contain many low counts. There are 1,562 cells (0.9\%) with internal migration counts equal to zero, and 25,350 cells (14.9\%) with internal migration counts below 10.
 
 \begin{figure}[htp]
 \includegraphics[width = \textwidth]{figures/fig_direct_age_2016}
@@ -99,7 +103,7 @@ Figure~\ref{fig:direct_2021} displays information similar to that in Figure~\ref
 
 Figure~\ref{fig:summary_direct} displays direct estimates of migration rates by region of origin, region of destination, sex, and calendar year for selected regions, for which migration counts and population at risk have been aggregated over age. The effect of the COVID-19 pandemic is visible in most of the series, with a dip in migration during 2020 and a surge in migration during the years that followed. However, there is heterogeneity in time trends across origin-destination pairs. For example, migration rates from London to the East of England show the following trend: slow increase, then flat, then a sharp increase followed by a sharp decrease, then flat again. Migration from London to the South East follows a similar pattern, but with greater fluctuations. Migration rates from London to Yorkshire and the Humber, however, remain almost flat throughout the entire period. 
 
-{\color{magenta}As shown in Figure~\ref{fig:map_england}, the East of England and the South East are the two regions neighboring London. As \citet{Lange2024} points out, the shift to working from home has weakened ties to the office, and gardens and access to the outdoors have become higher priorities. Such shifts in preferences may help explain the migration patterns described above.}
+As shown in Figure~\ref{fig:map_england}, the East of England and the South East are the two regions neighboring London. As \citet{Lange2024} points out, the shift to working from home has weakened ties to the office, and gardens and access to the outdoors have become higher priorities. Such shifts in preferences may help explain the migration patterns described above.
 
 There is only a small difference in time trends between sexes for some origin-destination pairs.
 
@@ -113,23 +117,23 @@ There is only a small difference in time trends between sexes for some origin-de
 
 \section{Bayesian Models and Computation}\label{sec:models}
 
-\subsection{{\color{yellow}Baseline Model}{\color{magenta}Initial Model}}
+\subsection{Initial Model}
 
 \subsubsection{Counts and Rates}
 Let $y_{ijast}$ denote migration counts from region $i$ ($i=1,\cdots,9$) to region $j$ ($j=1,\cdots,9$ and $j\neq i$) for age group $a$ ($a=1$ for age 0, $\cdots$, $a=91$ for age $90+$) and sex $s$ ($s=1$ for females and $s=0$ for males) during year $t$
-($t=1$ for 2012, $\cdots$, $t=13$ for 2024). Let $P_{iast}$ denote the population at risk for region $i$, age group $a$, sex $s$ in year $t$. We assume that{\color{yellow}, within each cell, migration counts} {\color{magenta}migration counts are independent across cells and that each migration count} follow a Poisson distribution,
+($t=1$ for 2012, $\cdots$, $t=13$ for 2024). Let $P_{iast}$ denote the population at risk for region $i$, age group $a$, sex $s$ in year $t$. We assume that migration counts are independent across cells and that each migration count follow a Poisson distribution,
 \begin{equation}
 y_{ijast}\sim\text{Poisson}(\gamma_{ijast}P_{iast}),\label{eq:poisson}
 \end{equation}
 where $\gamma_{ijast}$ is the underlying migration rate.
 
-{\color{magenta}This implies that, for a given origin–age–sex–year combination, the destination-specific migration counts are independent Poisson random variables with the same population at risk. This is equivalent to specifying a Poisson distribution for the total migration count from each origin–age–sex–year combination and then, conditional on this total, specifying a multinomial distribution for the counts across competing destinations.}
+This implies that, for a given origin–age–sex–year combination, the destination-specific migration counts are independent Poisson random variables with the same population at risk. This is equivalent to specifying a Poisson distribution for the total migration count from each origin–age–sex–year combination and then, conditional on this total, specifying a multinomial distribution for the counts across competing destinations.
 
 We model $\gamma_{ijast}$ as a draw from a Gamma distribution, with expectation governed by $\mu_{ijast}$ and dispersion governed by $\xi$,
 \begin{equation}
- \gamma_{ijast} \sim \text{Gamma}(\xi^{-1}, (\xi \mu_{ijast})^{-1}){\color{yellow}.}{\color{magenta},} \label{eq:priormod1}
+ \gamma_{ijast} \sim \text{Gamma}(\xi^{-1}, (\xi \mu_{ijast})^{-1}), \label{eq:priormod1}
 \end{equation}
-{\color{magenta}where $\xi^{-1}$ and $(\xi \mu_{ijast})^{-1}$ are the shape and rate parameters, respectively, of the Gamma distribution.}
+where $\xi^{-1}$ and $(\xi \mu_{ijast})^{-1}$ are the shape and rate parameters, respectively, of the Gamma distribution.
 \noindent Parameter $\xi$ is equivalent to a ``flexibility parameter'' in a penalized complexity prior \citep{simpson2017penalising}, in that larger values imply a more flexible model with larger departures from expected value $\mu_{ijast}$. We assign $\xi$ an exponential prior, with rate 1, which favors small values for $\xi$.
 
 The posterior mean for $\gamma_{ijast}$, conditional on $y_{ijast}$, $w_{ijast}$, $\mu_{ijast}$, and $\xi$, can be written as
@@ -166,15 +170,14 @@ The prior for the origin effect, $\beta_i^{\text{orig}}$, is a normal distributi
 \begin{equation}
 \beta_i^{\text{orig}}\sim N(0,\sigma_{\text{orig}}^2).
 \end{equation}
-The standard deviation parameter $\sigma_{\text{orig}}$ is shared across all regions.  {\color{magenta}It needs a prior itself. Here and elsewhere in the model we use weakly informative priors that set orders of magnitude rather than narrowly constraining results \citep[p. 55]{Gelman2014bayesian}. We assign $\sigma_{\text{orig}}$}
-{\color{yellow}, and is given} a half-normal prior
+The standard deviation parameter $\sigma_{\text{orig}}$ is shared across all regions.  It needs a prior itself. Here and elsewhere in the model we use weakly informative priors that set orders of magnitude rather than narrowly constraining results \citep[p. 55]{Gelman2014bayesian}. We assign $\sigma_{\text{orig}}$ a half-normal prior
 $\sigma_{\text{orig}}\sim N^+(0,1).$ 
 The prior for the destination effect, $\beta_j^{\text{dest}}$, is similar.
 
 The prior for the age effects, $\beta_a^{\text{age}}$, is a second order random walk (RW2),
 \begin{equation}
 \begin{aligned}
-\beta_1^{\text{age}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_1^{\text{age}}&\sim N(0,1),\\
 \beta_2^{\text{age}}&\sim N(0,1),\\
 \beta_a^{\text{age}}&\sim N(2\beta_{a-1}^{\text{age}}-\beta_{a-2}^{\text{age}},\sigma_{\text{age}}^2),\ a=3,\cdots,A,
 \end{aligned}
@@ -182,7 +185,7 @@ The prior for the age effects, $\beta_a^{\text{age}}$, is a second order random 
 where $A=91$ is the number of age groups.
 The standard deviation parameter $\sigma_{\text{age}}$ is given a half-normal prior $\sigma_{\text{age}}\sim N(0,1).$
 
-The second-order random walk model was originally developed for modeling change over time. It implies a locally linear trend, where the slope  follows a random walk. This makes it suitable for time series where the underlying trend changes unpredictably. However, it works equally well for modeling change over age. As we can see from Section~\ref{sec:data}, age effects can also change unpredictably. {\color{yellow}Setting $\beta_1^{\text{age}}=0$ helps with identification.}
+The second-order random walk model was originally developed for modeling change over time. It implies a locally linear trend, where the slope  follows a random walk. This makes it suitable for time series where the underlying trend changes unpredictably. However, it works equally well for modeling change over age. As we can see from Section~\ref{sec:data}, age effects can also change unpredictably. 
 
 The prior for the sex effect, $\beta_s^{\text{sex}}$, is a standard normal distribution, $\beta_s^{\text{sex}}\sim N(0,1)$.
 
@@ -196,17 +199,17 @@ The prior for the time effect $\beta_t^{\text{time}}$ consists of a linear trend
 \end{equation}
 where $T=13$ is the number of years in the observed data. The trend terms sum to zero, $\sum_{t=1}^T\alpha_t^{\text{time}}=0$. The use of an AR2 prior for errors around the trend can capture reversion to the mean, but is also flexible enough to represent other patterns of errors. 
 
-The parameters in the prior for the time effect themselves need priors. {\color{yellow}Here and elsewhere in the model we use weakly informative priors that set orders of magnitude rather than narrowly constraining results \citep[p. 55]{Gelman2014bayesian}.} The value of the standard deviation $\sigma_{\text{time}}$ in the AR2 prior is chosen so that each $\kappa_t^{\text{time}}$ has marginal distribution $\text{N}(0, \varphi_{\text{time}}^2)$, where 
+The parameters in the prior for the time effect themselves need priors. The value of the standard deviation $\sigma_{\text{time}}$ in the AR2 prior is chosen so that each $\kappa_t^{\text{time}}$ has marginal distribution $\text{N}(0, \varphi_{\text{time}}^2)$, where 
 $\varphi_{\text{time}} \sim \text{N}^+(0,1)$. Values for $\kappa_1^{\mathcal{T}}$ and $\kappa_2^{\mathcal{T}}$ are generated through the Yule-Walker equations, which is the standard way of generating initial conditions in an auto-regressive process (\citealp[pp.~45--46]{prado2021time}; \citealp{tmb2025ar}). We use the prior
 \begin{equation}
   \frac{\phi_k + 1}{2} \sim \text{Beta}(5, 5), \quad k = 1, 2
 \end{equation}
-for the autoregressive coefficients. This prior restricts the coefficients to values between -1 and 1, and discourages values that are very close to the boundaries, which helps prevent numerical problems. {\color{magenta}The construction of the marginal variance and the initialization via the Yule–Walker equations require the AR2 prior to be stationary. Since $-1<\phi_2<1$ is already ensured, the remaining stationarity conditions are $\phi_1+\phi_2<1$ and $\phi_2-\phi_1<1$. Although we do not impose these remaining restrictions a priori, we check the posterior draws of $\phi_1$ and $\phi_2$ and find that they satisfied these conditions.}
+for the autoregressive coefficients. This prior restricts the coefficients to values between -1 and 1, and discourages values that are very close to the boundaries, which helps prevent numerical problems. The construction of the marginal variance and the initialization via the Yule–Walker equations require the AR2 prior to be stationary. Since $-1<\phi_2<1$ is already ensured, the remaining stationarity conditions are $\phi_1+\phi_2<1$ and $\phi_2-\phi_1<1$. Although we do not impose these remaining restrictions a priori, we check the posterior draws of $\phi_1$ and $\phi_2$ and find that they satisfied these conditions.
 
 The prior for the origin-age interaction effect, $\beta_{ia}^{\text{orig:age}}$, is a region-specific first order random walk over age,
 \begin{equation}
 \begin{aligned}
-\beta_{i1}^{\text{orig:age}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{i1}^{\text{orig:age}}&\sim N(0,1),\\
 \beta_{ia}^{\text{orig:age}}&\sim N(\beta_{i,a-1}^{\text{orig:age}},\sigma_{\text{orig:age}}^2),\ a=2,\cdots,A.
 \end{aligned}
 \end{equation}
@@ -215,7 +218,7 @@ The standard deviation parameter $\sigma_{\text{orig:age}}$ is shared across all
 The prior for the age-sex interaction effect, $\beta_{as}^{\text{age:sex}}$, is a sex-specific first-order random walk over age,
 \begin{equation}
 \begin{aligned}
-\beta_{1s}^{\text{age:sex}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{1s}^{\text{age:sex}}&\sim N(0,1),\\
 \beta_{as}^{\text{age:sex}}&\sim N(\beta_{a-1,s}^{\text{age:sex}},\sigma_{\text{age:sex}}^2),\ a=2,\cdots,A.
 \end{aligned}
 \end{equation}
@@ -223,7 +226,7 @@ The standard deviation parameter $\sigma_{\text{age:sex}}$ is shared across both
 
 The prior for the age-time interaction effect, $\beta_{at}^{\text{age:time}}$, is an age-specific first order random walk over time, \begin{equation}
 \begin{aligned}
-\beta_{a1}^{\text{age:time}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{a1}^{\text{age:time}}&\sim N(0,1),\\
 \beta_{at}^{\text{age:time}}&\sim N(\beta_{a,t-1}^{\text{age:time}},\sigma_{\text{age:time}}^2),\ t=2,\cdots,T.
 \end{aligned}
 \end{equation}
@@ -238,16 +241,16 @@ The standard deviation parameter $\sigma_{\text{orig:dest}}$ is shared across al
 The prior for the origin-time interaction effect, $\beta_{it}^{\text{orig:time}}$, is a region-specific first order random walk over time,
 \begin{equation}
 \begin{aligned}
-\beta_{i1}^{\text{orig:time}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{i1}^{\text{orig:time}}&\sim N(0,1),\\
 \beta_{it}^{\text{orig:time}}&\sim N(\beta_{i,t-1}^{\text{orig:time}},\sigma_{\text{orig:time}}^2),\ t=2,\cdots,T.
 \end{aligned}
 \end{equation}
 The standard deviation parameter $\sigma_{\text{orig:time}}$ is shared across all regions, and is given a half-normal prior $\sigma_{\text{orig:time}}\sim N^+(0,1)$. The prior for the destination-time interaction effect, $\beta_{jt}^{\text{dest:time}}$, is similar.
 
-Table \ref{tab:prior-summary} summarizes the priors for terms in the {\color{yellow}baseline}{\color{magenta}initial} model.
+Table \ref{tab:prior-summary} summarizes the priors for terms in the initial model.
 \begin{table}[ht]
 \centering
-\caption{Summary of priors for terms in the baseline model}
+\caption{Summary of priors for terms in the initial model}
 \label{tab:prior-summary} 
 \begin{tabular}{l p{9cm}}
   \hline
@@ -276,7 +279,7 @@ As shown in Figures~\ref{fig:direct_2016} and ~\ref{fig:direct_2021}, the age pr
 The prior for the origin-destination-age interaction effect, $\beta_{ija}^{\text{orig:dest:age}}$, is an origin-destination pair-specific first-order random walk over age,
 \begin{equation}
 \begin{aligned}
-\beta_{ij1}^{\text{orig:dest:age}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{ij1}^{\text{orig:dest:age}}&\sim N(0,1),\\
 \beta_{ija}^{\text{orig:dest:age}}&\sim N(\beta_{i,j,a-1}^{\text{orig:dest:age}},\sigma_{\text{orig:dest:age}}^2),\ a=2,\cdots,A.
 \end{aligned}
 \end{equation}
@@ -287,7 +290,7 @@ To further capture the higher-order interaction between age, origin, destination
 The prior for the origin-destination-age-sex interaction effect, $\beta_{ijas}^{\text{orig:dest:age:sex}}$, is an origin-destination-sex-specific first-order random walk over age,
 \begin{equation}
 \begin{aligned}
-\beta_{ij1s}^{\text{orig:dest:age:sex}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{ij1s}^{\text{orig:dest:age:sex}}&\sim N(0,1),\\
 \beta_{ijas}^{\text{orig:dest:age:sex}}&\sim N(\beta_{i,j,a-1,s}^{\text{orig:dest:age:sex}},\sigma_{\text{orig:dest:age:sex}}^2),\ a=2,\cdots,A.
 \end{aligned}
 \end{equation}
@@ -296,26 +299,26 @@ The standard deviation parameter $\sigma_{\text{orig:dest:age:sex}}$ is shared a
 The prior for the origin-destination-age-time interaction effect, $\beta_{ijat}^{\text{orig:dest:age:time}}$, is an origin-destination-age-specific first-order random walk over time,
 \begin{equation}
 \begin{aligned}
-\beta_{ija1}^{\text{orig:dest:age:time}}&{\color{yellow}=0}{\color{magenta}\sim N(0,1)},\\
+\beta_{ija1}^{\text{orig:dest:age:time}}&\sim N(0,1),\\
 \beta_{ijat}^{\text{orig:dest:age:time}}&\sim N(\beta_{i,j,a,t-1}^{\text{orig:dest:age:time}},\sigma_{\text{orig:dest:age:time}}^2),\ t=2,\cdots,T.
 \end{aligned}
 \end{equation}
 The standard deviation parameter $\sigma_{\text{orig:dest:age:time}}$ is shared across all origin-destination-age triples, and is given a half-normal prior $\sigma_{\text{orig:dest:age:time}}\sim N^+(0,1)$. 
 
-\subsection{{\color{magenta}Main Effects Model}}
-{\color{magenta}As a simple baseline for comparison, we also specify a model with only main effects and no interactions:
+\subsection{Main Effects Model}
+As a simple baseline for comparison, we also specify a model with only main effects and no interactions:
 \begin{equation*}
 \begin{aligned}
  \log \mu_{ijast} &= \beta^0 + \beta_i^{\text{orig}}+\beta_j^{\text{dest}}+\beta_{a}^{\text{age}}+\beta_{s}^{\text{sex}}+\beta_t^{time}.
 \end{aligned}
 \end{equation*}
-The priors for the main effects are the same as those in the previous three models.}
+The priors for the main effects are the same as those in the previous three models.
 
-\subsection{{\color{magenta}Model Identification and Regularization}}
+\subsection{Model Identification and Regularization}
 
-{\color{magenta}Each of the four models involves 170,352 cell-specific migration rates ($\gamma_{ijast}$) and the dispersion parameter $\xi$. The main effects model has 125 $\beta$ parameters (e.g., $\beta^0$, $\beta_i^{\text{orig}}$) and 7 hyper-parameters (e.g., $\sigma_{\text{orig}}$); the initial model has 3,443 $\beta$ parameters and 27 hyper-parameters (e.g., $\sigma_{\text{orig}}$, $\kappa_t^{\text{time}}$); the first expanded model has 10,814 $\beta$ parameters and 28 hyper-parameters; and the second expanded model has 121,379 $\beta$ parameters and 30 hyper-parameters.}
+Each of the four models involves 170,352 cell-specific migration rates ($\gamma_{ijast}$) and the dispersion parameter $\xi$. The main effects model has 125 $\beta$ parameters (e.g., $\beta^0$, $\beta_i^{\text{orig}}$) and 7 hyper-parameters (e.g., $\sigma_{\text{orig}}$); the initial model has 3,443 $\beta$ parameters and 27 hyper-parameters (e.g., $\sigma_{\text{orig}}$, $\kappa_t^{\text{time}}$); the first expanded model has 10,814 $\beta$ parameters and 28 hyper-parameters; and the second expanded model has 121,379 $\beta$ parameters and 30 hyper-parameters.
 
-{\color{magenta}The expected rates $\mu_{ijast}$ are determined by the $\beta$ parameters. Note that the Gamma prior for 
+The expected rates $\mu_{ijast}$ are determined by the $\beta$ parameters. Note that the Gamma prior for 
 $\gamma_{ijast}$ conditional on $\mu_{ijast}$ in \eqref{eq:priormod1} is conjugate to the Poisson likelihood for $y_{ijast}$ conditional on $\gamma_{ijast}$ in \eqref{eq:poisson}. Consequently, integrating out $\gamma_{ijast}$ yields the negative binomial distribution
 \begin{equation}\label{eq:negbinom}
   y_{ijast} \sim \text{NegBinom}\left(\xi^{-1}, (1 + \mu_{ijast} P_{iast} \xi)^{-1}\right),
@@ -324,23 +327,22 @@ as in \citet{norton2018sampling}. Thus, we can generate posterior draws of the $
 \begin{equation}\label{eq:generate_gamma}
   \gamma_{ijast} \mid y_{ijast}, P_{iast}, \mu_{ijast}, \xi \sim \text{Gamma}\left(y_{ijast} + \xi^{-1}, P_{iast} + (\xi \mu_{ijast})^{-1}\right).
 \end{equation}
-This is analogous to the marginalization strategy used in collapsed Gibbs sampling \citep{liu1994collapsed}.}
+This is analogous to the marginalization strategy used in collapsed Gibbs sampling \citep{liu1994collapsed}.
 
-{\color{magenta}Even after marginalizing over $\gamma_{ijast}$, the initial model and the two expanded models still contain a large number of $\beta$ parameters. We do not perform sparse shrinkage or selection of interactions in the usual sense (e.g., spike-and-slab variable selection in \cite{george1993variable} or horseshoe shrinkage in \cite{carvalho2010horseshoe}). Instead, the roughness and magnitude of the specified interactions are controlled through hierarchical priors. Proper priors ensure a proper posterior. However, since the observed migration counts $y_{ijast}$ depend on the expected rates $\mu_{ijast}$  that are linear combinations of the $\beta$ parameters,  identification of the individual $\beta$ parameters may be weak.  Fortunately, we are interested in the rates $\gamma_{ijast}$ which depend on $\mu_{ijast}$, rather than in the individual $\beta$ parameters per se. 
-} 
+Even after marginalizing over $\gamma_{ijast}$, the initial model and the two expanded models still contain a large number of $\beta$ parameters. We do not perform sparse shrinkage or selection of interactions in the usual sense (e.g., spike-and-slab variable selection in \cite{george1993variable} or horseshoe shrinkage in \cite{carvalho2010horseshoe}). Instead, the roughness and magnitude of the specified interactions are controlled through hierarchical priors. Proper priors ensure a proper posterior. However, since the observed migration counts $y_{ijast}$ depend on the expected rates $\mu_{ijast}$  that are linear combinations of the $\beta$ parameters,  identification of the individual $\beta$ parameters may be weak.  Fortunately, we are interested in the rates $\gamma_{ijast}$ which depend on $\mu_{ijast}$, rather than in the individual $\beta$ parameters per se. 
 
 \subsection{Computation}
 
-We fit the model using our own R package \texttt{bage}. The package implements {\color{yellow}a general family of Bayesian hierarchical models}{\color{magenta}the flexible Bayesian hierarchical modeling framework that we have developed}. Users can specify the likelihood (Poisson, Binomial, or Normal), the main and interaction terms to include, and the priors for each of these terms.
+We fit the model using our own R package \texttt{bage}. The package implements the flexible Bayesian hierarchical modeling framework that we have developed. Users can specify the likelihood (Poisson, Binomial, or Normal), the main and interaction terms to include, and the priors for each of these terms.
 
-The \texttt{bage} package draws on the R package \texttt{TMB} \citep{kristensen2016tmb} to estimate the $\beta$ parameters {\color{yellow}(e.g., $\beta^0$, $\beta_i^{\text{orig}}$)} and their hyper-parameters {\color{yellow}(e.g., $\sigma_{\text{orig}}$, $\kappa_t^{\text{time}}$)}, as well as the dispersion parameter 
-$\xi$. \texttt{TMB} combines a Laplace approximation and numerical integration \citep{kristensen2016tmb,osgood2023statistical}. {\color{magenta}In the Laplace approximation, we maximize the log marginal posterior density with respect to the $\beta$ parameters, the hyperparameters, and $\xi$. The standard deviation parameters and 
+The \texttt{bage} package draws on the R package \texttt{TMB} \citep{kristensen2016tmb} to estimate the $\beta$ parameters  and their hyper-parameters, as well as the dispersion parameter 
+$\xi$. \texttt{TMB} combines a Laplace approximation and numerical integration \citep{kristensen2016tmb,osgood2023statistical}. In the Laplace approximation, we maximize the log marginal posterior density with respect to the $\beta$ parameters, the hyperparameters, and $\xi$. The standard deviation parameters and 
 $\xi$ are optimized on the log scale, $\phi_1$ and $\phi_2$ on the logit scale, and the remaining components on the original scale. We then generate draws of the $\beta$ parameters, the hyperparameters, and $\xi$ 
-from a multivariate normal approximation on the transformed scale and back-transform them to the original scale.}{\color{yellow}Borrowing the idea of collapsed Gibbs sampling from \cite{liu1994collapsed}, we marginalize out the rates $\gamma_{ijast}$ during model fitting. This dramatically reduces the dimension of the problem, which further increases computational speed and allows us to avoid using Laplace approximations for these quantities.} We {\color{yellow}derive values for}{\color{magenta}obtain draws of} $\gamma_{ijast}$ in a post-processing step{\color{magenta}, as in \eqref{eq:generate_gamma}}. {\color{yellow}Details are provided in the Appendix.} 
+from a multivariate normal approximation on the transformed scale and back-transform them to the original scale. We obtain draws of $\gamma_{ijast}$ in a post-processing step, as in \eqref{eq:generate_gamma}. 
 
-{\color{magenta}The Laplace approximation underlying \texttt{TMB} belongs to a broader class of approximate Bayesian inference methods that have been shown to be reliable and computationally efficient. \citet{rue2017bayesian} use integrated nested Laplace approximations (INLA) to perform approximate Bayesian inference for latent Gaussian models (LGMs), a class that includes a large proportion of the statistical models used today. They show that INLA (and the associated \texttt{R-INLA} package) performs inference within a reasonable time frame and in most cases is both faster and more accurate than MCMC alternatives. \citet{osgood2023statistical} provide a large-scale simulation study that assesses and compares \texttt{R-INLA} and \texttt{TMB} for continuous spatial models, and find that the predictive fields from both methods are comparable in most situations. We have used our package \texttt{bage} (which builds on \texttt{TMB}) for many demographic estimation and forecasting problems and find the results satisfactory, as assessed by posterior predictive checks and held-out data validation. An example can be found in \citet{bryant2026estimating}.}
+The Laplace approximation underlying \texttt{TMB} belongs to a broader class of approximate Bayesian inference methods that have been shown to be reliable and computationally efficient. \citet{rue2017bayesian} use integrated nested Laplace approximations (INLA) to perform approximate Bayesian inference for latent Gaussian models (LGMs), a class that includes a large proportion of the statistical models used today. They show that INLA (and the associated \texttt{R-INLA} package) performs inference within a reasonable time frame and in most cases is both faster and more accurate than MCMC alternatives. \citet{osgood2023statistical} provide a large-scale simulation study that assesses and compares \texttt{R-INLA} and \texttt{TMB} for continuous spatial models, and find that the predictive fields from both methods are comparable in most situations. We have used our package \texttt{bage} (which builds on \texttt{TMB}) for many demographic estimation and forecasting problems and find the results satisfactory, as assessed by posterior predictive checks and held-out data validation. An example can be found in \citet{bryant2026estimating}.
 
-{{\color{cyan} Table~\ref{tab:resources} shows computation times and memory usage for the initial and expanded models. The computations were performed on a 2023 M2 MacBook Pro. No parallelization was used. The fitting process included taking {\color{yellow}2000}{\color{magenta}1,000} draws from the posterior distribution for} {\color{magenta}the $\beta$ parameters,} the hyper-parameters{\color{magenta}, and $\xi$}{\color{yellow} (in some cases on the log or logit scale)}{\color{cyan}, but did not include post-processing to obtain values for the $\gamma_{ijast}$. Computations for the second extended model took around 7 times longer than those for the initial model. However, at 1531 seconds (26 minutes) these times are still fast for a high-dimensional Bayesian model.}
+Table~\ref{tab:resources} shows computation times and memory usage for the initial and expanded models. The computations were performed on a 2023 M2 MacBook Pro. No parallelization was used. The fitting process included taking 1,000 draws from the posterior distribution for the $\beta$ parameters, the hyper-parameters, and $\xi$, but did not include post-processing to obtain values for the $\gamma_{ijast}$. Computations for the second extended model took around 7 times longer than those for the initial model. However, at 1531 seconds (26 minutes) these times are still fast for a high-dimensional Bayesian model.
 
 \input{tables/tab_resources_all.tex}
 
@@ -351,19 +353,9 @@ from a multivariate normal approximation on the transformed scale and back-trans
 To perform model selection among the baseline model and the expanded models, we use
  the Watanabe-Akaike or Widely Applicable Information Criterion (WAIC) \citep{watanabe2010asymptotic}. As pointed out by Section 7.2 of \cite{Gelman2014bayesian}, compared to other information criteria that condition on a point estimate, WAIC has the desirable property of averaging over the posterior distribution, which is more compatible with Bayesian model selection.
 
-{\color{yellow}Let the posterior samples of $\gamma_{ijast}$ be $\{\gamma_{ijast}^{(r)}:\ r=1,\cdots,R\}$. Let $$p\left(y_{ijast}|\gamma_{ijast}^{(r)}w_{ijast}\right)$$ be the probability of $y_{ijast}$ in a Poisson distribution with rate $\gamma_{ijast}^{(r)}w_{ijast}$. We first obtain the computed log pointwise predictive density as
-\begin{equation}
-\text{computed}\ lppd=\sum_{i,j,a,s,t}\log\left(\frac{1}{R}\sum_{r=1}^R p\left(y_{ijast}|\gamma_{ijast}^{(r)}w_{ijast}\right)\right).
-\end{equation}
-This quantity measures the fit between the model and the data.
-Next, let $Var_{r=1}^R \left(\log p\left(y_{ijast}|\gamma_{ijast}^{(r)}w_{ijast}\right)\right)$ denote the posterior sample variance of the log predictive density for each data point $y_{ijast}$. The effective number of parameters is 
-\begin{equation}
-\text{computed}\ p_{WAIC}=\sum_{i,j,a,s,t}Var_{r=1}^R \left(\log p\left(y_{ijast}|\gamma_{ijast}^{(r)}w_{ijast}\right)\right).
-\end{equation}}
+We are interested in forecasting migration rates, and the expected rates $\mu_{ijast}$ for future years and the dispersion parameter $\xi$ are relevant to forecasting. To align with this forecasting objective, we calculate the WAIC conditional on the expected rates $\mu_{ijast}$ for historical years and $\xi$.
 
-{\color{magenta}We are interested in forecasting migration rates, and the expected rates $\mu_{ijast}$ for future years and the dispersion parameter $\xi$ are relevant to forecasting. To align with this forecasting objective, we calculate the WAIC conditional on the expected rates $\mu_{ijast}$ for historical years and $\xi$.}
-
-{\color{magenta}Let the posterior draws of $\mu_{ijast}$ for historical years be $\{\mu_{ijast}^{(r)}:\ r=1,\cdots,R\}$. Let $$p\left(y_{ijast}|P_{iast},\mu_{ijast}^{(r)},\xi\right)$$ be the probability of $y_{ijast}$ under the negative binomial distribution given in \eqref{eq:negbinom}, conditional on $P_{iast}$, $\mu_{ijast}^{(r)}$ and $\xi$. We first obtain the computed log pointwise predictive density as
+Let the posterior draws of $\mu_{ijast}$ for historical years be $\{\mu_{ijast}^{(r)}:\ r=1,\cdots,R\}$. Let $$p\left(y_{ijast}|P_{iast},\mu_{ijast}^{(r)},\xi\right)$$ be the probability of $y_{ijast}$ under the negative binomial distribution given in \eqref{eq:negbinom}, conditional on $P_{iast}$, $\mu_{ijast}^{(r)}$ and $\xi$. We first obtain the computed log pointwise predictive density as
 \begin{equation}
 \text{computed}\ lppd=\sum_{i,j,a,s,t}\log\left(\frac{1}{R}\sum_{r=1}^R p\left(y_{ijast}|P_{iast},\mu_{ijast}^{(r)},\xi\right)\right).
 \end{equation}
@@ -371,102 +363,96 @@ This quantity measures the fit between the model and the data.
 Next, let $Var_{r=1}^R \left(\log p\left(y_{ijast}|P_{iast},\mu_{ijast}^{(r)},\xi\right)\right)$ denote the posterior sample variance of the log predictive density for each data point $y_{ijast}$. The effective number of parameters is 
 \begin{equation}
 \text{computed}\ p_{WAIC}=\sum_{i,j,a,s,t}Var_{r=1}^R \left(\log p\left(y_{ijast}|P_{iast},\mu_{ijast}^{(r)},\xi\right)\right).
-\end{equation}}
+\end{equation}
 This quantity measures the complexity of the model. The WAIC represents a tradeoff between model fit and model complexity, and equals 
 \begin{equation}
 WAIC=-2(\text{computed}\ lppd-\text{computed}\ p_{WAIC}).
 \end{equation}
-{\color{yellow}We select the model with the smaller WAIC.} {\color{magenta}The model with the smallest WAIC is preferred.}
+The model with the smallest WAIC is preferred.
 
 \input{tables/tab_waic_all}
 
-{\color{yellow}The WAIC values are 8658.2 for the baseline model, 7986.9 for the first expanded model, and 7959.3 for the second expanded model.}{\color{magenta}Table~\ref{tab:waic} shows the WAICs for the four models given in Section~\ref{sec:models}. The main-effects model has a much larger WAIC than the other three models, indicating a poor fit to the data. Among the other three models, the} {\color{yellow}The} second expanded model (with two four-way interaction terms) {\color{yellow}is preferred.} {\color{magenta}has the smallest WAIC and is therefore preferred.}
+Table~\ref{tab:waic} shows the WAICs for the four models given in Section~\ref{sec:models}. The main-effects model has a much larger WAIC than the other three models, indicating a poor fit to the data. Among the other three models, the second expanded model (with two four-way interaction terms) has the smallest WAIC and is therefore preferred.
 
-{\color{cyan} The WAIC values have changed a lot. I'm not sure why. I got Cursor to check my calculations.}
+\subsection{Replicate Data Tests}
 
-\subsection{Replicate Data Test{\color{magenta}s}}
-
-We also subject {\color{yellow}each model} {\color{magenta}the initial model and the two expanded models} to {\color{yellow}a} replicate data test{\color{magenta}s}, also known as {\color{yellow}a} posterior predictive check{\color{magenta}s}. In the replicate data test{\color{magenta}s}, we use 1,000 posterior samples of $\mu_{ijast}$ and $\xi$. Conditional on each such posterior sample, we first generate $\gamma_{ijast}$ from \eqref{eq:priormod1}, and then generate a replicated dataset 
+We also subject the initial model and the two expanded models to replicate data tests, also known as posterior predictive checks. In the replicate data tests, we use 1,000 posterior samples of $\mu_{ijast}$ and $\xi$. Conditional on each such posterior sample, we first generate $\gamma_{ijast}$ from \eqref{eq:priormod1}, and then generate a replicated dataset 
 $\{y_{ijast}^{rep}\}$ from \eqref{eq:poisson}. For each combination of origin, destination, sex, and time, we calculate the minimum, maximum, mean, and standard deviation of the direct estimates (migration counts divided by population at risk) across age. We then compare these statistics between the replicated datasets and the original data. 
 
 For a given statistic (minimum, maximum, mean, or standard deviation of the direct estimates across age) and for each combination of origin, destination, sex, and time, the posterior predictive $p$-value is defined as the proportion of replicated datasets for which the statistic exceeds the statistic computed from the observed data. For each statistic, we then calculate, across all combinations of origin, destination, sex, and time, the proportion of combinations for which the posterior predictive 
-$p$-value is less than 0.05 or greater than 0.95. {\color{yellow}If the model fits the observed data well, the posterior predictive p-value is sometimes uniformly distributed, but generally tends to be more concentrated around 0.5 than a uniform distribution. Therefore, for a good model, the proportion of combinations for which the posterior predictive p-value is less than 0.05 or greater than 0.95 should be around 10\% or less.}{\color{magenta}If the model fits the observed data well, the posterior predictive p-value can be approximately uniformly distributed in some settings, but in general its distribution tends to be more concentrated around 0.5 than a uniform distribution. Therefore, for a good model, the percentage of cells with posterior predictive p-values below 0.05 or above 0.95 is generally around 10\% or less.}
+$p$-value is less than 0.05 or greater than 0.95. If the model fits the observed data well, the posterior predictive p-value can be approximately uniformly distributed in some settings, but in general its distribution tends to be more concentrated around 0.5 than a uniform distribution. Therefore, for a good model, the percentage of cells with posterior predictive p-values below 0.05 or above 0.95 is generally around 10\% or less.
 
-Table~\ref{tab:ppc} presents these {\color{yellow}proportions}{\color{magenta}percentages} for the three models. The second expanded model is preferred according to the replicate data test.
+Table~\ref{tab:ppc} presents these percentages for the three models. The second expanded model is preferred according to the replicate data test.
 
 \input{tables/tab_ppc_all}
 
-{\color{yellow}To summarize, both the WAIC criterion and the replicate data test support the second expanded model that captures complicated patterns in the observed data.
-}
 
+\subsection{Held-out Data Validation}
 
-\subsection{{\color{magenta}Held-out Data Validation}}
+The dataset covers the COVID-19 period, and COVID-19 had large and heterogeneous effects on migration. To assess whether our models can capture these effects, we conduct three held-out validation exercises. In the first, we hold out data for 2020–2024, during and after the COVID-19 period, and fit the models using data from 2012–2019, which does not overlap with the COVID-19 period. In the second, we hold out data for 2017–2019, which does not include the COVID-19 period, and fit the models using data from 2012–2016. In the third, we hold out data for 2022–2024 and fit the models using data from 2012–2021, which partially covers the COVID-19 period.
 
-{\color{magenta}The dataset covers the COVID-19 period, and COVID-19 had large and heterogeneous effects on migration. To assess whether our models can capture these effects, we conduct three held-out validation exercises. In the first, we hold out data for 2020–2024, during and after the COVID-19 period, and fit the models using data from 2012–2019, which does not overlap with the COVID-19 period. In the second, we hold out data for 2017–2019, which does not include the COVID-19 period, and fit the models using data from 2012–2016. In the third, we hold out data for 2022–2024 and fit the models using data from 2012–2021, which partially covers the COVID-19 period.}
+Forecasting is done using the R package \texttt{bage}. Internally, \texttt{bage} forecasts the highest-level time-varying terms ($\alpha_t^{\text{time}}$, $\kappa_t^{\text{time}}$,  $\beta_{at}^{\text{age:time}}$, $\beta_{it}^{\text{orig:time}}$,
+$\beta_{jt}^{\text{dest:time}}$ and $\beta_{ijat}^{\text{orig:dest:age:time}}$), and then combines the results with estimates for the non-time-varying terms to generate values for the remaining unknowns. The calculations are done separately for each of the 1,000 draws from the posterior distribution for the parameter estimates, which allows uncertainty in the estimates to be propagated through to the forecasts.
 
-{\color{magenta}Forecasting is done using the R package \texttt{bage}. Internally, \texttt{bage} forecasts the highest-level time-varying terms ($\alpha_t^{\text{time}}$, $\kappa_t^{\text{time}}$,  $\beta_{at}^{\text{age:time}}$, $\beta_{it}^{\text{orig:time}}$,
-$\beta_{jt}^{\text{dest:time}}$ and $\beta_{ijat}^{\text{orig:dest:age:time}}$), and then combines the results with estimates for the non-time-varying terms to generate values for the remaining unknowns. The calculations are done separately for each of the 1,000 draws from the posterior distribution for the parameter estimates, which allows uncertainty in the estimates to be propagated through to the forecasts.}
+We calculate several held-out predictive performance measures: the percentage of cells in the held-out data for which the direct estimate of the migration rate, 
+$y_{ijast}/P_{iast}$, falls within the corresponding 50\% prediction interval; the corresponding percentage for the 95\% prediction interval; the median widths of the 50\% and 95\% prediction intervals for held-out cells; and the root mean squared error across held-out cells, computed using the posterior medians of the forecasts as point predictions.
 
-{\color{magenta}We calculate several held-out predictive performance measures: the percentage of cells in the held-out data for which the direct estimate of the migration rate, 
-$y_{ijast}/P_{iast}$, falls within the corresponding 50\% prediction interval; the corresponding percentage for the 95\% prediction interval; the median widths of the 50\% and 95\% prediction intervals for held-out cells; and the root mean squared error across held-out cells, computed using the posterior medians of the forecasts as point predictions.}
-
-{\color{magenta}Figure~\ref{fig:heldback} shows results from our held-out validation exercises. When data for 2020–2024 are held out, the main-effects model achieves approximately correct coverage, but its median credible interval widths and RMSE are quite large, making the model unsuitable for practical use. Because the data used for estimation does not overlap with the COVID-19 period, whereas the data held out overlap with the COVID-19 period, the initial model, the first and second expanded models cannot predict well, with both 50\% and 90\% prediction intervals under-cover the observed migration counts.}
+Figure~\ref{fig:heldback} shows results from our held-out validation exercises. When data for 2020–2024 are held out, the main-effects model achieves approximately correct coverage, but its median credible interval widths and RMSE are quite large, making the model unsuitable for practical use. Because the data used for estimation does not overlap with the COVID-19 period, whereas the data held out overlap with the COVID-19 period, the initial model, the first and second expanded models cannot predict well, with both 50\% and 90\% prediction intervals under-cover the observed migration counts.
 
 
  \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_heldback}
   \centering
-  \caption{Some heldback data results}
+  \caption{Results for held-out data validation}
     \label{fig:heldback}  
 \end{figure}
 
-{\color{magenta}When data for 2017–2019 are held out, neither the data used for estimation nor the held-out data overlap with the COVID-19 period. All four models achieve near-nominal or slightly conservative coverage, but the median prediction interval widths and RMSE of the main-effects model are much larger than those of the other three models. The two expanded models have smaller RMSE than the initial model, with the second expanded model having the smallest RMSE.}
+When data for 2017–2019 are held out, neither the data used for estimation nor the held-out data overlap with the COVID-19 period. All four models achieve near-nominal or slightly conservative coverage, but the median prediction interval widths and RMSE of the main-effects model are much larger than those of the other three models. The two expanded models have smaller RMSE than the initial model, with the second expanded model having the smallest RMSE.
 
-{\color{magenta}When data for 2022–2024 are held out, the estimation data partially overlap with the COVID-19 period, and the held-out data also partially overlap with it. Model performance is similar to that obtained when data for 2017–2019 are held out. This suggests that even with only two years of COVID-19-period data (2020–2021) used in estimation, the first and second expanded models are already able to capture the heterogeneous changes in migration rates. These results provide evidence that these two models, especially the second expanded model, can be reliably used for forecasting when the estimation data cover 2012–2024, including the full COVID-19 period as well as several years before it and the year immediately after it.}
+When data for 2022–2024 are held out, the estimation data partially overlap with the COVID-19 period, and the held-out data also partially overlap with it. Model performance is similar to that obtained when data for 2017–2019 are held out. This suggests that even with only two years of COVID-19-period data (2020–2021) used in estimation, the first and second expanded models are already able to capture the heterogeneous changes in migration rates. These results provide evidence that these two models, especially the second expanded model, can be reliably used for forecasting when the estimation data cover 2012–2024, including the full COVID-19 period as well as several years before it and the year immediately after it.
 
-\section{{\color{magenta} Results on Estimates and Forecasts}}
+\section{Results on Estimates and Forecasts}
 \subsection{Estimates and Forecasts of Internal Migration Rates}
 
-We use the second expanded model to forecast internal migration rates for years 2025-2030. {\color{yellow}Forecasting is done using the R package \texttt{bage}. Internally, \texttt{bage} forecasts the highest-level time-varying terms ($\alpha_t^{\text{time}}$, $\kappa_t^{\text{time}}$,  $\beta_{at}^{\text{age:time}}$, $\beta_{it}^{\text{orig:time}}$,
-$\beta_{jt}^{\text{dest:time}}$ and $\beta_{ijat}^{\text{orig:dest:age:time}}$), and then combines the results with estimates for the non-time-varying terms to generate values for the remaining unknowns. The calculations are done separately for each of the 1,000 draws from the posterior distribution for the parameter estimates, which allows uncertainty in the estimates to be propagated through to the forecasts.}
+We use the second expanded model to forecast internal migration rates for years 2025-2030. 
 
  \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_forecast_london_se}
   \centering
-  \caption{Estimates and forecasts of migration rates from London to the South East. The solid lines represent point estimates {\color{magenta}(posterior medians)}, and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_london_se}  
+  \caption{Estimates and forecasts of migration rates from London to the South East. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_london_se}  
 \end{figure}
 
  \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_forecast_se_london}
   \centering
-  \caption{Estimates and forecasts of migration rates from the South East to London. The solid lines represent point estimates {\color{magenta}(posterior medians)}, and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_se_london}  
+  \caption{Estimates and forecasts of migration rates from the South East to London. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_se_london}  
 \end{figure}
 
  \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_forecast_london_ne}
   \centering
-  \caption{Estimates and forecasts of migration rates from London to the North East. The solid lines represent point estimates {\color{magenta}(posterior medians)}, and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_london_ne}  
+  \caption{Estimates and forecasts of migration rates from London to the North East. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}\label{fig:forecast_london_ne}  
 \end{figure}
 
- As an illustration, Figure~\ref{fig:forecast_london_se}, Figure~\ref{fig:forecast_se_london} and Figure~\ref{fig:forecast_london_ne} show, respectively, estimates and forecasts of migration rates from London to the South East, from the South East to London, and from London to the North East. {\color{magenta}Posterior medians are used as point estimates and point forecasts, and 95\% credible intervals are also presented.} For the first two origin-destination pairs, the migration counts are not sparse. The modeled estimates track the direct estimates well. For the last origin-destination pair, the migration counts are rather sparse. In the observed data, there are 129 cells with zero migration counts from London to the North East. The modeled estimates appear to do a good job of separating signal and noise. In all three figures, the forecasts capture the changes in age profiles over time for each origin-destination pair.
+ As an illustration, Figure~\ref{fig:forecast_london_se}, Figure~\ref{fig:forecast_se_london} and Figure~\ref{fig:forecast_london_ne} show, respectively, estimates and forecasts of migration rates from London to the South East, from the South East to London, and from London to the North East. Posterior medians are used as point estimates and point forecasts, and 95\% credible intervals are also presented. For the first two origin-destination pairs, the migration counts are not sparse. The modeled estimates track the direct estimates well. For the last origin-destination pair, the migration counts are rather sparse. In the observed data, there are 129 cells with zero migration counts from London to the North East. The modeled estimates appear to do a good job of separating signal and noise. In all three figures, the forecasts capture the changes in age profiles over time for each origin-destination pair.
 
-{\color{cyan} Table~\ref{tab:tmr} gives estimates and forecasts for the Total Migration Rate, a summary measure for migration obtained by summing migration rates across} {\color{magenta}age} {\color{cyan}within each combination of origin, destination, sex, and time. Estimates for 2024 are relatively precise, as indicated by the narrow credible intervals for this year. Uncertainty increases substantially between 2024 and 2027,} {\color{yellow}however,} {\color{magenta}as we move from estimates to forecasts,} {\color{cyan}and again between 2027 and 2030}{\color{magenta}, as the length of the forecast increases.}
+Table~\ref{tab:tmr} gives estimates and forecasts for the Total Migration Rate, a summary measure for migration obtained by summing migration rates across age within each combination of origin, destination, sex, and time. Estimates for 2024 are relatively precise, as indicated by the narrow credible intervals for this year. Uncertainty increases substantially between 2024 and 2027, as we move from estimates to forecasts, and again between 2027 and 2030, as the length of the forecast increases.
 
-{\color{magenta} Figures~\ref{fig:forecast_od_female} and \ref{fig:forecast_od_male} in Appendix A show forecasts for all origin-destination pairs in 2030.}
+Figures~\ref{fig:forecast_od_female} and \ref{fig:forecast_od_male} in Appendix A show forecasts for all origin-destination pairs in 2030.
 \clearpage
 
 \input{tables/tab_tmr_all}
 
 
-\subsection{{\color{magenta}Estimates of Hyper-parameters}}
+\subsection{Estimates of Hyper-parameters}
 
-{\color{magenta} Table~\ref{tab:hyper} shows the point estimates and 95\% credible intervals for the hyper-parameters. Except for $\sigma_{\text{orig:dest}}$, the standard deviation parameters for the interactions are all relatively small, indicating strong regularization. Regarding the two coefficient parameters in the AR2 prior, $\phi_1$ and $\phi_2$, Table~\ref{tab:hyper} only shows their marginal estimates; but, as mentioned in Section~\ref{subsec:priors}, we check their posterior draws and find that the stationarity conditions for the AR2 prior are satisfied.}
+Table~\ref{tab:hyper} shows the point estimates and 95\% credible intervals for the hyper-parameters. Except for $\sigma_{\text{orig:dest}}$, the standard deviation parameters for the interactions are all relatively small, indicating strong regularization. Regarding the two coefficient parameters in the AR2 prior, $\phi_1$ and $\phi_2$, Table~\ref{tab:hyper} only shows their marginal estimates; but, as mentioned in Section~\ref{subsec:priors}, we check their posterior draws and find that the stationarity conditions for the AR2 prior are satisfied.
 
 \input{tables/tab_hyper_all}
 
- \subsection{{\color{magenta}A Sensitivity Analysis}}
+ \subsection{A Sensitivity Analysis}
 
- {\color{magenta}Because the rates are our inferential target, we assess whether their estimates and forecasts are sensitive to the prior specification, again focusing on the second expanded model. Specifically, we conduct a sensitivity analysis with respect to the prior scale for the standard deviation parameters. In our main results, all standard deviation parameters have a prior scale of 1. We also considered prior scales of 0.1 and 0.5 and found that the estimates and forecasts of the rates were not sensitive to the choice of prior scale. We illustrate the results in Figures~\ref{fig:sensitivity_female} and \ref{fig:sensitivity_male} in the Appendix B.}
+Because the rates are our inferential target, we assess whether their estimates and forecasts are sensitive to the prior specification, again focusing on the second expanded model. Specifically, we conduct a sensitivity analysis with respect to the prior scale for the standard deviation parameters. In our main results, all standard deviation parameters have a prior scale of 1. We also considered prior scales of 0.1 and 0.5 and found that the estimates and forecasts of the rates were not sensitive to the choice of prior scale. We illustrate the results in Figures~\ref{fig:sensitivity_female} and \ref{fig:sensitivity_male} in the Appendix B.
 
 
 \section{Conclusion}
@@ -475,17 +461,24 @@ $\beta_{jt}^{\text{dest:time}}$ and $\beta_{ijat}^{\text{orig:dest:age:time}}$),
 
 %We propose Bayesian models that can deal with heterogeneity and sparsity. We also apply Bayesian model selection and model checking methods, and select a model that can capture complex interactions in the data. The model works well for both estimation and forecasting of internal migration rates.
 
-Modeling internal migration is essential for understanding and preparing for subnational population change. Progress on estimating and forecasting internal migration rates has, however, lagged behind progress on modeling other demographic rates. The task of modeling internal migration involves multiple technical challenges, including {\color{yellow}large, sparse datasets} {\color{magenta}data with low migration counts} and {\color{yellow}enormous} {\color{magenta}substantial} heterogeneity across age, sex, region, and time. 
+Modeling internal migration is essential for understanding and preparing for subnational population change. Progress on estimating and forecasting internal migration rates has, however, lagged behind progress on modeling other demographic rates. The task of modeling internal migration involves multiple technical challenges, including data with low migration counts and substantial heterogeneity across age, sex, region, and time. 
 
-In this paper we develop and apply a Bayesian hierarchical model that copes well with {\color{yellow}sparsity and heterogeneity}{\color{magenta}these features of the data}. The preferred model is complex, involving two fourth-order interactions. This complexity is, however, necessary to capture important features of the data, such as changes in the age-sex profile of migration between some regions. Moreover the model performs well in forecasting, generating sensible forecasts over 5-year time horizons.
+In this paper we develop and apply a Bayesian hierarchical model that copes well with these features of the data. The preferred model is complex, involving two fourth-order interactions. This complexity is, however, necessary to capture important features of the data, such as changes in the age-sex profile of migration between some regions. Moreover the model performs well in forecasting, generating sensible forecasts over 5-year time horizons.
 
-Bayesian models have a bad reputation among applied modelers for being slow. As we illustrate in this paper, however, recent advances in technologies for fast approximation, and careful use of techniques such as marginalization, can make Bayesian methods feasible for a wide range of applications. Fitting our most complex model to a dataset with 170,352 cells takes about {\color{yellow}one hour}{\color{magenta}26 minutes}. The practical barriers to the use of large Bayesian hierarchical models are disappearing.
+Bayesian models have a bad reputation among applied modelers for being slow. As we illustrate in this paper, however, recent advances in technologies for fast approximation, and careful use of techniques such as marginalization, can make Bayesian methods feasible for a wide range of applications. Fitting our most complex model to a dataset with 170,352 cells takes about 26 minutes. The practical barriers to the use of large Bayesian hierarchical models are disappearing.
 
-{\color{magenta}The Bayesian model developed in this paper is set within a flexible and broadly applicable Bayesian modeling framework that can be used for a wide range of disaggregated demographic estimation and forecasting applications.  Further examples of applications of the modeling framework can be found in \cite{bryant2018bayesian}, \cite{zhang2019bayesian} and \cite{bryant2026estimating}. The accompanying R package \texttt{bage} provides a computationally efficient way to fit models within the modeling framework.}
+The Bayesian model developed in this paper is set within a flexible and broadly applicable Bayesian modeling framework that can be used for a wide range of disaggregated demographic estimation and forecasting applications.  Further examples of applications of the modeling framework can be found in \cite{bryant2018bayesian}, \cite{zhang2019bayesian} and \cite{bryant2026estimating}. The accompanying R package \texttt{bage} provides a computationally efficient way to fit models within the modeling framework.
 
-{\color{magenta}Regarding model checking, the maximum age-specific direct estimate is informative about the magnitude of the student-migration peak, while the minimum captures extreme low values and the standard deviation captures overall dispersion in age-specific migration. Additional migration-specific diagnostics could provide a more interpretable assessment of model adequacy, such as the location of the student-migration peak, old-age behavior, temporal shocks, and the frequency of zero or very low counts. These diagnostics would be a useful direction for future work.}
+Regarding model checking, the maximum age-specific direct estimate is informative about the magnitude of the student-migration peak, while the minimum captures extreme low values and the standard deviation captures overall dispersion in age-specific migration. Additional migration-specific diagnostics could provide a more interpretable assessment of model adequacy, such as the location of the student-migration peak, old-age behavior, temporal shocks, and the frequency of zero or very low counts. These diagnostics would be a useful direction for future work.
 
-{\color{magenta}Several further challenges remain for future work. Demand for longer-term forecasts is growing, and meeting this demand would require particular attention to time-varying priors. In addition, there is greater demand for estimates at lower geographic levels, such as at the local authority level in England. If the regions are disaggregated further, the number of cells increases substantially, and fitting the models can become very challenging. Addressing these challenges would further extend the applicability of the modeling framework and its accompanying software.}
+Several further challenges remain for future work. Demand for longer-term forecasts is growing, and meeting this demand would require particular attention to time-varying priors. In addition, there is greater demand for estimates at lower geographic levels, such as at the local authority level in England. If the regions are disaggregated further, the number of cells increases substantially, and fitting the models can become very challenging. Addressing these challenges would further extend the applicability of the modeling framework and its accompanying software.
+
+\section{Availability of code and data}
+
+As noted above, all code and data to replicate the analysis is available at \href{https://github.com/bayesiandemography/england-migration}{england-migration}. The raw data itself come from the website of the Office of National Statistics: specifically, the pages \href{https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/internalmigrationinenglandandwales}{Internal migration in England and Wales} and \href{https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/estimatesofthepopulationforenglandandwales}{Estimates of the population for England and Wales}. Code to ingest detailed Local Authority level data for all of England and Wales is in the GitHub repository \href{https://github.com/bayesiandemography/ukmig}{ukmig}. Code to aggregate the detailed data into the analysis files used in the paper is in the GitHub repository \href{https://github.com/bayesiandemography/england-migration-extraction}{england-migration-extraction}.
+
+
+
 
 \clearpage
 
@@ -499,37 +492,37 @@ Bayesian models have a bad reputation among applied modelers for being slow. As 
 
 \section*{Appendix}
 
-\subsection*{{\color{magenta}A. More Results on Forecasting}}
-{\color{magenta}Figure~\ref{fig:forecast_od_female} and ~\ref{fig:forecast_od_male} present forecasts of migration rates for all origin-destination pairs in 2030, for females and males, respectively.}
+\subsection*{A. More Results on Forecasting}
+Figure~\ref{fig:forecast_od_female} and ~\ref{fig:forecast_od_male} present forecasts of migration rates for all origin-destination pairs in 2030, for females and males, respectively.
  \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_forecast_od_female}
   \centering
-  \caption{\color{magenta}Forecasts {of migration rates for all origin-destination pairs, 2030, females. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals.}}
+  \caption{Forecasts of migration rates for all origin-destination pairs, 2030, females. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals.}
     \label{fig:forecast_od_female}  
 \end{figure}
 
   \begin{figure}[ht]
 \includegraphics[width = \textwidth]{figures/fig_forecast_od_male}
   \centering
-  \caption{\color{magenta}Forecasts {of migration rates for all origin-destination pairs, 2030, males. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals.}}
+  \caption{Forecasts of migration rates for all origin-destination pairs, 2030, males. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals.}
     \label{fig:forecast_od_male}  
 \end{figure}
 
 \clearpage
-\subsection*{{\color{magenta}B. Results on Sensitivity Analysis}}
-{\color{magenta}Figures~\ref{fig:sensitivity_female} and ~\ref{fig:sensitivity_male} present estimates and forecasts of migration rates from London to the South East for different prior scale specifications, for females and males, respectively. The results were not sensitive to the choice of prior scale.}
+\subsection*{B. Results on Sensitivity Analysis}
+Figures~\ref{fig:sensitivity_female} and ~\ref{fig:sensitivity_male} present estimates and forecasts of migration rates from London to the South East for different prior scale specifications, for females and males, respectively. The results were not sensitive to the choice of prior scale.
 
  \begin{figure}[ht]
 \includegraphics[width = 0.7\textwidth]{figures/fig_sensitivity_all_female}
   \centering
-  \caption{{\color{magenta}Estimates and forecasts of female migration rates from London to the South East for different prior scale specifications. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}}
+  \caption{Estimates and forecasts of female migration rates from London to the South East for different prior scale specifications. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}
     \label{fig:sensitivity_female}  
 \end{figure}
 
 \begin{figure}[ht]
 \includegraphics[width = 0.7\textwidth]{figures/fig_sensitivity_all_male}
   \centering
-  \caption{{\color{magenta}Estimates and forecasts of male migration rates from London to the South East for different prior scale specifications. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}}
+  \caption{Estimates and forecasts of male migration rates from London to the South East for different prior scale specifications. The solid lines represent point estimates (posterior medians), and the light bands represent 95\% credible intervals. The red dots represent direct estimates.}
     \label{fig:sensitivity_male}  
 \end{figure}
 
